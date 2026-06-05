@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amarise — Curated Luxury Travel</title>
+  <meta name="description" content="Bespoke international travel experiences crafted for families. From curated itineraries to seamless logistics, Amarise makes luxury family travel effortless." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold-mid:    #D4AF6A;
+      --gold-light:  #F0D898;
+      --gold-dark:   #B8922A;
+      --gold-deep:   #8A6820;
+      --gold-accent: #C8A84C;
+      --gold-text:   #9A8255;
+
+      --ink:         #1C1C1C;
+      --charcoal:    #2E2B26;
+      --warm-black:  #18150F;
+      --parchment:   #FAF6EE;
+      --parchment-d: #F2EBD9;
+      --linen:       #E8DFC8;
+      --sand:        #C4B48C;
+      --sky-tint:    #3A6186;
+
+      --serif-display: 'Playfair Display', 'Didot', Georgia, serif;
+      --serif-body:    'Cormorant Garamond', Georgia, serif;
+      --sans:          'Jost', sans-serif;
+
+      --gold-gradient: linear-gradient(135deg, #D4AF6A 0%, #F0D898 50%, #B8922A 100%);
+      --gold-gradient-h: linear-gradient(90deg, #D4AF6A 0%, #F0D898 50%, #B8922A 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ══════════════════════════════
+       HEADER
+    ══════════════════════════════ */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: all 0.5s ease;
+      padding: 0; height: 64px;
+      display: flex; align-items: center;
+      background: transparent;
+    }
+    .header.scrolled {
+      background: rgba(24, 21, 15, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,168,76,0.15);
+    }
+    .header-inner {
+      max-width: 80rem; margin: 0 auto; padding: 0 60px; width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: var(--serif-display);
+      font-size: 18px; font-weight: 400; letter-spacing: 0.2em;
+      color: var(--parchment); transition: color 0.5s;
+    }
+    .nav-desktop { display: flex; align-items: center; gap: 36px; }
+    .nav-link {
+      font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: rgba(250,246,238,0.4); transition: color 0.3s;
+    }
+    .nav-link:hover { color: var(--gold-accent); }
+
+    .btn-cta {
+      display: inline-block; padding: 10px 28px;
+      border: 1px solid rgba(200,168,76,0.4);
+      color: var(--gold-accent);
+      font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .btn-cta:hover {
+      background: var(--gold-accent); color: var(--warm-black);
+      border-color: var(--gold-accent);
+    }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 1px;
+      background: var(--parchment); transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+    .mobile-menu {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--warm-black); border-bottom: 1px solid rgba(200,168,76,0.15);
+      padding: 32px 60px; flex-direction: column; gap: 20px;
+      transform: translateY(-1rem); opacity: 0;
+      transition: all 0.3s; pointer-events: none;
+    }
+    .mobile-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .mobile-menu a {
+      font-family: var(--sans); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: rgba(250,246,238,0.5);
+    }
+    .mobile-menu a:hover { color: var(--gold-accent); }
+    .mobile-menu .btn-cta {
+      text-align: center; margin-top: 8px; padding: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-desktop { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      .header-inner { padding: 0 24px; }
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background: var(--warm-black);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(24,21,15,0.65), rgba(24,21,15,0.35), rgba(24,21,15,0.75));
+    }
+    .hero-texture {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% 50%, rgba(212,175,106,0.04) 0%, transparent 65%);
+    }
+    .hero-content {
+      position: relative; z-index: 10; max-width: 56rem;
+      margin: 0 auto; padding: 0 2rem; text-align: center;
+      animation: ascend 1.8s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes ascend {
+      from { opacity: 0; transform: translateY(48px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-label {
+      font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.45em; text-transform: uppercase;
+      color: var(--gold-accent); margin-bottom: 48px;
+    }
+    .hero h1 {
+      font-family: var(--serif-display);
+      font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 400;
+      color: var(--parchment); line-height: 1.1; margin-bottom: 2rem;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--gold-mid);
+    }
+    .hero-desc {
+      font-family: var(--serif-body); font-size: 17px; font-weight: 300;
+      color: rgba(250,246,238,0.6); line-height: 1.85;
+      max-width: 36rem; margin: 0 auto 3rem;
+    }
+    .hero-rule {
+      display: flex; align-items: center; justify-content: center;
+      gap: 18px; margin-bottom: 40px;
+    }
+    .rule-line {
+      height: 1px; width: 80px;
+      background: linear-gradient(90deg, transparent, var(--gold-accent));
+    }
+    .rule-line.rev {
+      background: linear-gradient(90deg, var(--gold-accent), transparent);
+    }
+    .rule-dot {
+      width: 5px; height: 5px; background: var(--gold-accent);
+      transform: rotate(45deg);
+    }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-buttons .btn-primary {
+      padding: 16px 40px;
+      background: transparent; border: 1px solid var(--gold-accent);
+      color: var(--gold-accent);
+      font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .hero-buttons .btn-primary:hover {
+      background: var(--gold-accent); color: var(--warm-black);
+    }
+    .hero-buttons .btn-outline {
+      padding: 16px 40px;
+      border: 1px solid rgba(250,246,238,0.15);
+      color: rgba(250,246,238,0.5);
+      font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .hero-buttons .btn-outline:hover {
+      border-color: rgba(250,246,238,0.35);
+      color: var(--parchment);
+    }
+
+    .scroll-indicator {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: float 3s ease-in-out infinite;
+    }
+    .scroll-indicator span {
+      font-family: var(--sans); color: rgba(250,246,238,0.25);
+      font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase;
+    }
+    .scroll-indicator svg { width: 16px; height: 16px; color: rgba(250,246,238,0.25); }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ══════════════════════════════
+       SECTION COMMON
+    ══════════════════════════════ */
+    .section { padding: 120px 80px; }
+    .section-inner { max-width: 80rem; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.42em; text-transform: uppercase;
+      color: var(--gold-accent);
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 16px;
+    }
+    .section-label::after {
+      content: ''; flex: 0 0 36px; height: 1px;
+      background: var(--gold-accent);
+    }
+    .section-label.light { color: var(--gold-mid); }
+    .section-label.light::after { background: var(--gold-mid); }
+
+    .section-title {
+      font-family: var(--serif-display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 400; line-height: 1.1; margin-bottom: 20px;
+      color: var(--ink);
+    }
+    .section-title.light { color: var(--parchment); }
+    .section-title em { font-style: italic; }
+
+    .section-desc {
+      font-family: var(--serif-body); font-size: 16px; font-weight: 300;
+      line-height: 1.85; max-width: 560px; margin-bottom: 72px;
+    }
+    .section-desc.on-dark { color: rgba(250,246,238,0.55); }
+    .section-desc.on-light { color: var(--charcoal); }
+
+    .gold-rule {
+      width: 100%; height: 1px; border: none;
+      background: var(--gold-gradient-h); opacity: 0.3;
+    }
+
+    @media (max-width: 960px) {
+      .section { padding: 80px 28px; }
+    }
+
+    /* ══════════════════════════════
+       SERVICES
+    ══════════════════════════════ */
+    .services { background: var(--parchment); }
+    .services-grid {
+      display: grid; gap: 3px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .service-card {
+      padding: 48px 32px; background: var(--parchment-d);
+      position: relative; overflow: hidden;
+      transition: all 0.4s;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold-gradient-h);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { background: var(--parchment); }
+
+    .service-icon { color: var(--gold-accent); margin-bottom: 24px; }
+    .service-icon svg { width: 28px; height: 28px; }
+    .service-card h3 {
+      font-family: var(--serif-display); font-size: 21px;
+      font-weight: 400; color: var(--ink); margin-bottom: 12px;
+    }
+    .service-card p {
+      font-family: var(--serif-body); font-size: 15px; font-weight: 300;
+      line-height: 1.85; color: var(--charcoal);
+    }
+
+    @media (max-width: 960px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ══════════════════════════════
+       DESTINATIONS
+    ══════════════════════════════ */
+    .destinations { background: var(--warm-black); }
+    .dest-grid {
+      display: grid; gap: 3px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .dest-card {
+      position: relative; overflow: hidden;
+      aspect-ratio: 3/4; cursor: pointer;
+    }
+    .dest-card-img {
+      position: absolute; inset: 0; background-size: cover;
+      background-position: center; transition: transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .dest-card:hover .dest-card-img { transform: scale(1.08); }
+    .dest-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(24,21,15,0.85) 0%, rgba(24,21,15,0.15) 50%, transparent 100%);
+    }
+    .dest-card-text {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 32px;
+    }
+    .dest-card-text h3 {
+      font-family: var(--serif-display); font-size: 24px;
+      font-weight: 400; color: var(--parchment); margin-bottom: 6px;
+    }
+    .dest-card-text p {
+      font-family: var(--sans); font-size: 9px; font-weight: 400;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold-text);
+    }
+
+    @media (max-width: 960px) {
+      .dest-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .dest-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ══════════════════════════════
+       ABOUT
+    ══════════════════════════════ */
+    .about { background: var(--parchment-d); }
+    .about-grid {
+      display: grid; gap: 80px; align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .about-img-wrap { position: relative; }
+    .about-img {
+      aspect-ratio: 4/5;
+      background: url('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+    }
+    .about-img-accent {
+      position: absolute; bottom: -12px; right: -12px;
+      width: 100%; height: 100%; border: 1px solid rgba(200,168,76,0.2);
+      z-index: -1;
+    }
+    @media (max-width: 1023px) {
+      .about-img-accent { display: none; }
+    }
+    .about-content .section-label { margin-bottom: 16px; }
+    .about-content h2 {
+      font-family: var(--serif-display);
+      font-size: clamp(30px, 4vw, 48px); font-weight: 400;
+      color: var(--ink); line-height: 1.15; margin-bottom: 32px;
+    }
+    .about-content h2 em { font-style: italic; color: var(--gold-dark); }
+    .about-content p {
+      font-family: var(--serif-body); font-size: 15px; font-weight: 300;
+      line-height: 1.85; color: var(--charcoal); margin-bottom: 16px;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+      margin-top: 40px; padding-top: 40px;
+      border-top: 1px solid var(--linen);
+    }
+    .about-stat-num {
+      font-family: var(--serif-display); font-size: 36px; font-weight: 400;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-stat-label {
+      font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--sand); margin-top: 6px;
+    }
+
+    /* ══════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════ */
+    .testimonials { background: var(--warm-black); position: relative; overflow: hidden; }
+    .testimonials::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 50% 50%, rgba(212,175,106,0.03) 0%, transparent 70%);
+    }
+    .test-grid {
+      display: grid; gap: 3px;
+      grid-template-columns: repeat(3, 1fr);
+      position: relative; z-index: 1;
+    }
+    .test-card {
+      padding: 48px 36px; display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+    }
+    .test-card:nth-child(1) { background: rgba(46,43,38,0.4); }
+    .test-card:nth-child(2) { background: rgba(46,43,38,0.25); }
+    .test-card:nth-child(3) { background: rgba(46,43,38,0.15); }
+    .test-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold-gradient-h);
+    }
+    .test-stars { display: flex; gap: 4px; margin-bottom: 28px; }
+    .test-stars svg { width: 12px; height: 12px; fill: var(--gold-accent); }
+    .test-quote {
+      font-family: var(--serif-body); font-size: 15px; font-weight: 300;
+      font-style: italic; color: rgba(250,246,238,0.65);
+      line-height: 1.85; flex: 1; margin-bottom: 32px;
+    }
+    .test-name {
+      font-family: var(--sans); font-size: 13px; font-weight: 400;
+      color: var(--parchment); letter-spacing: 0.04em;
+    }
+    .test-detail {
+      font-family: var(--sans); font-size: 9px; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-text); margin-top: 6px;
+    }
+
+    @media (max-width: 960px) {
+      .test-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ══════════════════════════════
+       CONTACT
+    ══════════════════════════════ */
+    .contact { background: var(--parchment); }
+    .contact-grid { display: grid; gap: 80px; }
+    @media (min-width: 1024px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .contact-left h2 {
+      font-family: var(--serif-display);
+      font-size: clamp(30px, 4vw, 48px); font-weight: 400;
+      color: var(--ink); line-height: 1.15; margin-bottom: 24px;
+    }
+    .contact-left h2 em { font-style: italic; color: var(--gold-dark); }
+    .contact-left > p {
+      font-family: var(--serif-body); font-size: 15px; font-weight: 300;
+      line-height: 1.85; color: var(--charcoal); margin-bottom: 40px;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+    .contact-info-item { display: flex; align-items: flex-start; gap: 16px; }
+    .contact-info-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(200,168,76,0.25);
+    }
+    .contact-info-icon svg { width: 18px; height: 18px; color: var(--gold-accent); }
+    .contact-info-item strong {
+      font-family: var(--sans); font-size: 13px; font-weight: 500;
+      color: var(--ink); display: block; margin-bottom: 2px;
+    }
+    .contact-info-item span {
+      font-family: var(--serif-body); font-size: 14px; font-weight: 300;
+      color: var(--charcoal);
+    }
+
+    .contact-form-wrap {
+      background: var(--parchment-d); padding: 48px;
+      border: 1px solid var(--linen);
+    }
+    .form-row { display: grid; gap: 20px; margin-bottom: 20px; }
+    .form-row.two-col { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 640px) {
+      .form-row.two-col { grid-template-columns: 1fr; }
+    }
+    .form-group label {
+      display: block; font-family: var(--sans); font-size: 9px;
+      font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--charcoal); margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 14px 16px;
+      border: 1px solid var(--linen); background: var(--parchment);
+      font-family: var(--serif-body); font-size: 15px; font-weight: 300;
+      color: var(--ink); outline: none; transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold-accent);
+    }
+    .form-group textarea { resize: none; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      font-family: var(--serif-body); color: var(--sand); font-weight: 300;
+    }
+    .form-group select {
+      font-family: var(--sans); font-size: 13px; font-weight: 300;
+      color: var(--charcoal); appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C4B48C'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    .btn-submit {
+      width: 100%; padding: 18px 32px; margin-top: 20px;
+      background: transparent; border: 1px solid var(--gold-accent);
+      color: var(--gold-accent);
+      font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .btn-submit:hover {
+      background: var(--gold-accent); color: var(--warm-black);
+    }
+    .form-note {
+      text-align: center; font-family: var(--sans); font-size: 11px;
+      font-weight: 300; color: var(--sand); margin-top: 16px;
+    }
+
+    .form-success {
+      display: none; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; padding: 48px 0;
+    }
+    .form-success.show { display: flex; }
+    .form-success-icon {
+      width: 60px; height: 60px;
+      border: 1px solid rgba(200,168,76,0.3);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+    .form-success-icon svg { width: 28px; height: 28px; color: var(--gold-accent); }
+    .form-success h3 {
+      font-family: var(--serif-display); font-size: 28px;
+      font-weight: 400; color: var(--ink); margin-bottom: 12px;
+    }
+    .form-success p {
+      font-family: var(--serif-body); font-size: 15px; font-weight: 300;
+      line-height: 1.85; color: var(--charcoal);
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    .footer {
+      background: var(--warm-black);
+      border-top: 1px solid rgba(200,168,76,0.1);
+    }
+    .footer-inner {
+      max-width: 80rem; margin: 0 auto; padding: 80px;
+    }
+    .footer-grid {
+      display: grid; gap: 40px;
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-inner { padding: 60px 28px; }
+    }
+    .footer-brand {
+      font-family: var(--serif-display); font-size: 28px;
+      font-weight: 400; color: var(--parchment);
+      letter-spacing: 0.15em; margin-bottom: 8px;
+    }
+    .footer-tagline {
+      font-family: var(--serif-body); font-style: italic;
+      font-size: 14px; color: var(--gold-accent);
+      letter-spacing: 0.06em; margin-bottom: 20px;
+    }
+    .footer-about {
+      font-family: var(--serif-body); font-size: 14px; font-weight: 300;
+      color: rgba(250,246,238,0.4); line-height: 1.85;
+      max-width: 28rem;
+    }
+    .footer h4 {
+      font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold-text); margin-bottom: 20px;
+    }
+    .footer-links {
+      list-style: none; display: flex; flex-direction: column; gap: 12px;
+    }
+    .footer-links a {
+      font-family: var(--sans); font-size: 13px; font-weight: 300;
+      color: rgba(250,246,238,0.35); transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold-accent); }
+    .footer-contact li {
+      font-family: var(--sans); font-size: 13px; font-weight: 300;
+      color: rgba(250,246,238,0.35); list-style: none; margin-bottom: 12px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(200,168,76,0.1);
+      margin-top: 48px; padding-top: 32px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-bottom p {
+      font-family: var(--sans); font-size: 9px; font-weight: 300;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(200,168,76,0.2);
+    }
+    .footer-bottom-links { display: flex; gap: 24px; }
+    .footer-bottom-links a {
+      font-family: var(--sans); font-size: 9px; font-weight: 300;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(200,168,76,0.2); transition: color 0.3s;
+    }
+    .footer-bottom-links a:hover { color: var(--gold-accent); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header scrolled" id="header">
+    <div class="header-inner">
+      <a href="#" class="logo">AMARISE</a>
+      <nav class="nav-desktop">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#destinations" class="nav-link">Destinations</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#testimonials" class="nav-link">Testimonials</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="btn-cta" style="margin-left: 8px;">Plan Your Trip</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#services">Services</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn-cta">Plan Your Trip</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"><div class="hero-overlay"></div></div>
+      <div class="hero-texture"></div>
+      <div class="hero-content">
+        <p class="hero-label">Curated Luxury Travel</p>
+        <h1>The World Awaits<br><em>Your Family</em></h1>
+        <div class="hero-rule">
+          <div class="rule-line"></div>
+          <div class="rule-dot"></div>
+          <div class="rule-line rev"></div>
+        </div>
+        <p class="hero-desc">
+          Bespoke international journeys designed around your family. From private villas
+          in Tuscany to guided safaris in Kenya — we handle every detail so you can focus
+          on making memories.
+        </p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn-primary">Start Planning</a>
+          <a href="#services" class="btn-outline">Explore Services</a>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span>Scroll</span>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services">
+      <div class="section-inner">
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title">Seamless Travel,<br><em>Start to Finish</em></h2>
+        <p class="section-desc on-light">
+          We take care of every detail so your family can simply enjoy the journey.
+          From the first conversation to the flight home, Amarise is with you.
+        </p>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            </div>
+            <h3>Custom Itineraries</h3>
+            <p>Every trip is built from scratch around your family's interests, ages, and travel style. No templates — only tailor-made adventures.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1m-2 0h2"/></svg>
+            </div>
+            <h3>Luxury Accommodations</h3>
+            <p>Hand-selected villas, boutique hotels, and private residences — each chosen for comfort, safety, and family-friendliness.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3>Concierge Service</h3>
+            <p>24/7 on-trip support, restaurant reservations, private guides, and special requests handled seamlessly.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3>Cultural Experiences</h3>
+            <p>Private cooking classes, artisan workshops, and local guides that bring each destination to life for all ages.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3>Travel Safety</h3>
+            <p>Comprehensive travel insurance coordination, health advisory, and emergency protocols for peace of mind abroad.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <h3>Family-First Planning</h3>
+            <p>Kid-friendly activities, nap-time scheduling, dietary needs, and pacing designed for families — not just adults.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="section destinations" id="destinations">
+      <div class="section-inner">
+        <p class="section-label light">Dream Destinations</p>
+        <h2 class="section-title light">Where Will Your Family<br><em style="color: var(--gold-mid);">Explore Next?</em></h2>
+        <p class="section-desc on-dark">
+          From European countrysides to African savannas, we curate journeys to the world's
+          most extraordinary places — all with families in mind.
+        </p>
+        <div class="dest-grid">
+          <div class="dest-card">
+            <div class="dest-card-img" style="background-image:url('https://images.unsplash.com/photo-1534445867742-43195f401b6c?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="dest-card-overlay"></div>
+            <div class="dest-card-text"><h3>Tuscany, Italy</h3><p>Rolling hills &amp; Renaissance wonder</p></div>
+          </div>
+          <div class="dest-card">
+            <div class="dest-card-img" style="background-image:url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="dest-card-overlay"></div>
+            <div class="dest-card-text"><h3>Kyoto, Japan</h3><p>Ancient temples &amp; cherry blossoms</p></div>
+          </div>
+          <div class="dest-card">
+            <div class="dest-card-img" style="background-image:url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="dest-card-overlay"></div>
+            <div class="dest-card-text"><h3>Maasai Mara, Kenya</h3><p>Safari adventures &amp; starlit skies</p></div>
+          </div>
+          <div class="dest-card">
+            <div class="dest-card-img" style="background-image:url('https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="dest-card-overlay"></div>
+            <div class="dest-card-text"><h3>Santorini, Greece</h3><p>Azure waters &amp; sun-kissed islands</p></div>
+          </div>
+          <div class="dest-card">
+            <div class="dest-card-img" style="background-image:url('https://images.unsplash.com/photo-1531761535209-180857e963b9?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="dest-card-overlay"></div>
+            <div class="dest-card-text"><h3>Patagonia, Argentina</h3><p>Glaciers, peaks &amp; wild beauty</p></div>
+          </div>
+          <div class="dest-card">
+            <div class="dest-card-img" style="background-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="dest-card-overlay"></div>
+            <div class="dest-card-text"><h3>Bali, Indonesia</h3><p>Tropical serenity &amp; rich culture</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="section-inner">
+        <div class="about-grid">
+          <div class="about-img-wrap">
+            <div class="about-img"></div>
+            <div class="about-img-accent"></div>
+          </div>
+          <div class="about-content">
+            <p class="section-label">Our Story</p>
+            <h2>Travel That Brings<br><em>Families Together</em></h2>
+            <p>
+              Amarise was born from a simple belief: that travel is the most powerful way to bond as a family.
+              We've seen how a shared sunset in Santorini, a cooking class in Kyoto, or a morning safari
+              in Kenya can create memories that last a lifetime.
+            </p>
+            <p>
+              As parents and seasoned travelers ourselves, we understand the unique challenges of international
+              family travel — the logistics, the pace, the need for flexibility. That's why every itinerary we
+              create balances adventure with comfort, culture with relaxation, and discovery with downtime.
+            </p>
+            <p>
+              With over a decade of experience and a curated network of trusted partners worldwide, we transform
+              destinations into family-friendly wonderlands — without compromising on luxury.
+            </p>
+            <div class="about-stats">
+              <div>
+                <p class="about-stat-num">500+</p>
+                <p class="about-stat-label">Families Served</p>
+              </div>
+              <div>
+                <p class="about-stat-num">45+</p>
+                <p class="about-stat-label">Countries</p>
+              </div>
+              <div>
+                <p class="about-stat-num">10+</p>
+                <p class="about-stat-label">Years Experience</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials" id="testimonials">
+      <div class="section-inner" style="position: relative; z-index: 1;">
+        <p class="section-label light">Testimonials</p>
+        <h2 class="section-title light">Stories From<br><em style="color: var(--gold-mid);">Our Families</em></h2>
+        <p class="section-desc on-dark">
+          Some journeys stay with a family forever. Here is what families say about theirs.
+        </p>
+
+        <div class="test-grid">
+          <div class="test-card">
+            <div class="test-stars">
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <blockquote class="test-quote">
+              &ldquo;Amarise planned the most incredible two-week trip through Japan for our family of five.
+              Every detail was perfect — from the ryokan stays to the private tea ceremony. Our children still
+              talk about it a year later.&rdquo;
+            </blockquote>
+            <p class="test-name">Sarah &amp; David Mitchell</p>
+            <p class="test-detail">Family of 5 &mdash; Japan, 14 days</p>
+          </div>
+          <div class="test-card">
+            <div class="test-stars">
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <blockquote class="test-quote">
+              &ldquo;As a single mother traveling with two young children internationally for the first time,
+              I was nervous. Amarise made it completely stress-free. The safari in Kenya was life-changing
+              for all of us.&rdquo;
+            </blockquote>
+            <p class="test-name">Priya Kapoor</p>
+            <p class="test-detail">Family of 3 &mdash; Kenya, 10 days</p>
+          </div>
+          <div class="test-card">
+            <div class="test-stars">
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <blockquote class="test-quote">
+              &ldquo;We've used Amarise for three trips now — Tuscany, Bali, and Patagonia. Each one has been
+              flawlessly planned and uniquely tailored to what our family loves. We wouldn't travel any
+              other way.&rdquo;
+            </blockquote>
+            <p class="test-name">The Rodriguez Family</p>
+            <p class="test-detail">Family of 4 &mdash; Multi-destination</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="section-inner">
+        <div class="contact-grid">
+          <div class="contact-left">
+            <p class="section-label">Start Your Journey</p>
+            <h2>Let's Plan Your Family's<br><em>Next Adventure</em></h2>
+            <p>
+              Tell us about your family and your dream destination. We'll craft a personalized proposal
+              within 48 hours — no obligation, no cookie-cutter packages.
+            </p>
+            <div class="contact-info">
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div><strong>Email Us</strong><span>hello@amarisetravel.com</span></div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div><strong>Call Us</strong><span>+1 (555) 234-5678</span></div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div><strong>Response Time</strong><span>Within 48 hours</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap">
+            <form id="contactForm" class="contact-form">
+              <div class="form-row two-col">
+                <div class="form-group">
+                  <label>First Name</label>
+                  <input type="text" required placeholder="Jane" />
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label>
+                  <input type="text" required placeholder="Smith" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" required placeholder="jane@email.com" />
+                </div>
+              </div>
+              <div class="form-row two-col">
+                <div class="form-group">
+                  <label>Family Size</label>
+                  <select required>
+                    <option value="">Select</option>
+                    <option>2 travelers</option>
+                    <option>3 travelers</option>
+                    <option>4 travelers</option>
+                    <option>5 travelers</option>
+                    <option>6+ travelers</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Dream Destination</label>
+                  <input type="text" placeholder="e.g. Italy, Japan..." />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Tell Us About Your Trip</label>
+                  <textarea rows="4" placeholder="Ages of children, interests, travel dates, anything you'd like us to know..."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn-submit">Send Inquiry</button>
+              <p class="form-note">No commitment required. We'll respond within 48 hours.</p>
+            </form>
+
+            <div class="form-success" id="formSuccess">
+              <div class="form-success-icon">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <h3>Thank You</h3>
+              <p>We've received your inquiry and will be in touch within 48 hours with a personalized proposal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">AMARISE</p>
+          <p class="footer-tagline">Curated Luxury Travel</p>
+          <p class="footer-about">
+            Crafting extraordinary international travel experiences for families who believe the world
+            is the greatest classroom. Every journey, tailored to your family's story.
+          </p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Get in Touch</h4>
+          <ul class="footer-contact">
+            <li>hello@amarisetravel.com</li>
+            <li>+1 (555) 234-5678</li>
+            <li>Mon &mdash; Fri, 9am &mdash; 6pm EST</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Amarise Travel. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    if (window.scrollY <= 40) header.classList.remove('scrolled');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      contactForm.style.display = 'none';
+      formSuccess.classList.add('show');
+    });
+  </script>
+</body>
+</html>
